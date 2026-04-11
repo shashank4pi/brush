@@ -79,11 +79,11 @@ jobs:
           version: 1.0
           execute_install_scripts: true
 
-      - uses: browser-actions/setup-chrome@v1
-        id: setup-chrome
-        with:
-          chrome-version: stable
-          install-chromedriver: true
+      - name: Report preinstalled Chrome version
+        run: |
+          google-chrome --version
+          chromedriver --version
+          echo "CHROMEDRIVER=$(command -v chromedriver)" >> "$GITHUB_ENV"
 
       - uses: Swatinem/rust-cache@v2
         with:
@@ -96,30 +96,9 @@ jobs:
         with:
           tool: wasm-bindgen-cli@0.2.108
 
-      - name: Write webdriver.json with WebGPU flags
-        run: |
-          cat > crates/brush-bench-test/webdriver.json <<'EOF'
-          {
-            "goog:chromeOptions": {
-              "args": [
-                "--headless=new",
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-                "--disable-gpu-sandbox",
-                "--enable-unsafe-webgpu",
-                "--enable-features=Vulkan",
-                "--use-vulkan=swiftshader",
-                "--enable-unsafe-swiftshader"
-              ]
-            }
-          }
-          EOF
-
       - name: Run brush-bench-test in headless Chrome
         env:
           RUSTFLAGS: --cfg=getrandom_backend="wasm_js"
-          CHROME: ${{ steps.setup-chrome.outputs.chrome-path }}
-          CHROMEDRIVER: ${{ steps.setup-chrome.outputs.chromedriver-path }}
         run: cargo test -p brush-bench-test --target wasm32-unknown-unknown
 
   # ---------------------------------------------------------------------------
