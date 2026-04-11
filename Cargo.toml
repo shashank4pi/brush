@@ -312,3 +312,13 @@ needless_range_loop = "allow"
 
 # This doesn't quite work with Burn:
 single_range_in_vec_init = "allow"
+
+# Local wgpu patch with WebGPU subgroups feature mapping (needed for our backward
+# kernel's subgroupAdd/subgroupAny on web). Tracks our v29 fork branch — to be
+# upstreamed via a PR.
+[patch.crates-io]
+wgpu = { path = "../wgpu/wgpu" }
+wgpu-core = { path = "../wgpu/wgpu-core" }
+wgpu-hal = { path = "../wgpu/wgpu-hal" }
+wgpu-types = { path = "../wgpu/wgpu-types" }
+naga = { path = "../wgpu/naga" }
