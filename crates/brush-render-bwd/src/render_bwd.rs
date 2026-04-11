@@ -5,10 +5,10 @@ use brush_render::shaders::helpers::RasterizeUniforms;
 use brush_wgsl::wgsl_kernel;
 
 use brush_render::sh::sh_coeffs_for_degree;
+use burn::tensor::FloatDType;
 use burn::tensor::TensorMetadata;
 use burn::tensor::ops::IntTensor;
 use burn::tensor::ops::{FloatTensor, FloatTensorOps};
-use burn::tensor::FloatDType;
 use burn_cubecl::cubecl::features::AtomicUsage;
 use burn_cubecl::cubecl::ir::{ElemType, FloatKind, StorageType, Type};
 use burn_cubecl::cubecl::server::KernelArguments;
