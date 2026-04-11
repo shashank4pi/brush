@@ -7,7 +7,7 @@
       "--disable-gpu-sandbox",
       "--enable-unsafe-webgpu",
       "--enable-features=Vulkan",
-      "--use-vulkan=swiftshader",
+      "--use-vulkan=native",
       "--enable-unsafe-swiftshader"
     ]
   }

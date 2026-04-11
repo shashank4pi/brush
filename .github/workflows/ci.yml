@@ -99,6 +99,9 @@ jobs:
       - name: Run brush-bench-test in headless Chrome
         env:
           RUSTFLAGS: --cfg=getrandom_backend="wasm_js"
+          # Force Vulkan loader to use Lavapipe (Mesa software Vulkan); more
+          # accurate than SwiftShader, used by wgpu's own CI.
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
         run: cargo test -p brush-bench-test --target wasm32-unknown-unknown
 
   # ---------------------------------------------------------------------------
