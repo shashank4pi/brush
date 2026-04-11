@@ -98,12 +98,14 @@ jobs:
 
       - name: Write webdriver.json with WebGPU flags
         run: |
-          cat > webdriver.json <<'EOF'
+          cat > crates/brush-bench-test/webdriver.json <<'EOF'
           {
             "goog:chromeOptions": {
               "args": [
                 "--headless=new",
                 "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-gpu-sandbox",
                 "--enable-unsafe-webgpu",
                 "--enable-features=Vulkan",
                 "--use-vulkan=swiftshader",
