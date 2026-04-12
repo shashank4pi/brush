@@ -47,8 +47,12 @@ impl<B: Backend> Ssim<B> {
         for _ in 0..channels {
             data.extend_from_slice(&normalized);
         }
-        let weights_1d_v = Tensor::<B, 1>::from_floats(data.as_slice(), device)
-            .reshape([channels, 1, window_size, 1]);
+        let weights_1d_v = Tensor::<B, 1>::from_floats(data.as_slice(), device).reshape([
+            channels,
+            1,
+            window_size,
+            1,
+        ]);
         Self { weights_1d_v }
     }
 
