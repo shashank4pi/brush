@@ -183,6 +183,17 @@ mod tests {
         Tensor::from_data(data, device)
     }
 
+    // TODO: Ignored on wasm due to a deterministic burn-fusion handle-lookup
+    // panic triggered by `norm_vec`'s `powi_scalar(2).sum_dim(1).sqrt()`
+    // chain. Minimal standalone reproducer lives in
+    // `repros/burn_sum_dim_handle/`. The bug is in burn-cubecl-fusion's
+    // reduce tune_fallback path — `sum_dim(d)` followed by any single-input
+    // elementwise op panics with "Should have handle for tensor TensorId".
+    // Re-enable once fixed upstream.
+    #[cfg_attr(
+        target_family = "wasm",
+        ignore = "upstream burn-fusion sum_dim bug, see repros/burn_sum_dim_handle"
+    )]
     #[wasm_bindgen_test(unsupported = tokio::test)]
     async fn test_result() {
         let device = brush_kernel::test_helpers::test_device().await;
