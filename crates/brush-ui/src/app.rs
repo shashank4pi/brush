@@ -154,13 +154,25 @@ impl egui_tiles::Behavior<PaneRef> for AppTree {
     }
 }
 
-#[derive(Clone, PartialEq, Default)]
+#[derive(Clone, PartialEq)]
 pub struct CameraSettings {
     pub speed_scale: Option<f32>,
     pub splat_scale: Option<f32>,
     pub background: Option<Vec3>,
     pub grid_enabled: Option<bool>,
     pub clamping: CameraClamping,
+}
+
+impl Default for CameraSettings {
+    fn default() -> Self {
+        Self {
+            speed_scale: None,
+            splat_scale: None,
+            background: Some(Vec3::ONE),
+            grid_enabled: None,
+            clamping: CameraClamping::default(),
+        }
+    }
 }
 
 const TREE_STORAGE_KEY: &str = "brush_tile_tree_v3";
